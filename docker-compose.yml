@@ -1,0 +1,41 @@
+services:
+  searxng:
+    image: docker.searxng.org/searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    read_only: true
+    secrets:
+      - searxng-secret
+    volumes:
+      - searxng-data:/app/data
+      - ./config:/app/config:ro
+    extra_hosts:
+      - "host-gateway:host-gateway"
+    network_mode: "host"
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "--tries=1", "-qO-", "https://localhost:8888/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: searxng-redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+secrets:
+  searxng-secret:
+    external: true
+
+volumes:
+  searxng-data:
+  redis-data:

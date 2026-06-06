@@ -1,0 +1,26 @@
+# Logs
+*.log
+logs/
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.doc
+*.new
+
+# Directory for instance configuration
+instance/
+
+# System
+.tmp
+.DS_Store
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Local development
+*.test.js
+*.spec.js
